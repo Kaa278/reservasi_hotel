@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="section-title">{{ title }}</h2>
+
+<div class="row">
+    {% for r in rooms %}
+    <div class="col-md-4 mb-3">
+        <div class="card card-smooth shadow-sm">
+            <h5 class="fw-bold">{{ r.type() }} Room #{{ r.number }}</h5>
+            <p class="text-muted mb-1">Harga / malam: Rp {{ "{:,}".format(r.price) }}</p>
+            <p class="text-muted mb-1">Kapasitas: {{ r.capacity }} orang</p>
+            <span class="badge bg-{{ 'danger' if r.is_reserved else 'success' }}">
+                {{ "Terisi" if r.is_reserved else "Kosong" }}
+            </span>
+
+            {% if not r.is_reserved %}
+            <a href="/reserve/{{ r.number }}" class="btn btn-main w-100 mt-3">Reservasi</a>
+            {% else %}
+            <button class="btn btn-secondary w-100 mt-3" disabled>Sudah Dipesan</button>
+            {% endif %}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

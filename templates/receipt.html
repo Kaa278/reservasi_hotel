@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="section-title">Struk Reservasi</h2>
+
+<div id="invoice" class="card card-smooth shadow-sm mx-auto" style="max-width:600px;">
+
+    <h4 class="fw-bold text-center">Modern Hotel</h4>
+    <hr>
+
+    <p><strong>Nama:</strong> {{ r.guest.name }}</p>
+    <p><strong>No HP:</strong> {{ r.guest.phone }}</p>
+    <p><strong>Kamar:</strong> {{ r.room.type() }} #{{ r.room.number }}</p>
+    <p><strong>Jumlah Malam:</strong> {{ r.nights }}</p>
+
+    <hr>
+    <h4 class="fw-bold">Total: Rp {{ "{:,}".format(r.total) }}</h4>
+
+</div>
+
+<div class="text-center mt-4">
+    <button class="btn btn-main" onclick="downloadPDF()">Download PDF</button>
+    <a href="/" class="btn btn-secondary">Kembali</a>
+</div>
+
+<!-- html2pdf -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+<script>
+function downloadPDF() {
+    let element = document.getElementById('invoice');
+
+    html2pdf()
+        .set({ margin: 10, filename: 'struk_reservasi.pdf' })
+        .from(element)
+        .save();
+}
+</script>
+
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Semua Reservasi</h2>
+
+<table class="table table-striped mt-3">
+    <tr>
+        <th>Nama</th>
+        <th>No HP</th>
+        <th>Kamar</th>
+        <th>Malam</th>
+        <th>Total</th>
+    </tr>
+
+    {% for r in data %}
+    <tr>
+        <td>{{ r.guest.name }}</td>
+        <td>{{ r.guest.phone }}</td>
+        <td>{{ r.room.type() }} #{{ r.room.number }}</td>
+        <td>{{ r.nights }}</td>
+        <td>Rp {{ "{:,}".format(r.total) }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

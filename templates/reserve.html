@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="section-title">Reservasi Room #{{ room.number }}</h2>
+
+<div class="card card-smooth shadow-sm mx-auto" style="max-width:500px;">
+    <form method="POST">
+
+        <label class="fw-semibold">Nama</label>
+        <input type="text" name="name" class="form-control mb-3" required>
+
+        <label class="fw-semibold">No HP</label>
+        <input type="text" name="phone" class="form-control mb-3" required>
+
+        <label class="fw-semibold">Jumlah Malam</label>
+        <input type="number" name="nights" min="1" class="form-control mb-4" required>
+
+        <button class="btn btn-main w-100">Lanjutkan</button>
+    </form>
+</div>
+
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Daftar Kamar</h2>
+
+<div class="row mt-3">
+    {% for r in rooms %}
+    <div class="col-md-4">
+        <div class="card shadow-sm mb-3">
+            <div class="card-body">
+                <h5 class="card-title">{{ r.type() }} Room #{{ r.number }}</h5>
+                <p>Harga/malam: Rp {{ "{:,}".format(r.price) }}</p>
+                <p>Kapasitas: {{ r.capacity }} orang</p>
+                <p>Status: 
+                    <span class="badge bg-{{ 'danger' if r.is_reserved else 'success' }}">
+                    {{ "Terisi" if r.is_reserved else "Kosong" }}
+                    </span>
+                </p>
+
+                {% if not r.is_reserved %}
+                <a href="/reserve/{{ r.number }}" class="btn btn-primary">Reservasi</a>
+                {% else %}
+                <button class="btn btn-secondary" disabled>Sudah dipesan</button>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

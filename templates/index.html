@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="section-title">Pilih Kategori Kamar</h2>
+
+<div class="row justify-content-center">
+
+    <div class="col-md-3 mb-3">
+        <a href="/rooms/standard" class="text-decoration-none text-dark">
+            <div class="card card-smooth shadow-sm text-center">
+                <h4 class="fw-bold text-primary">Standard</h4>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <a href="/rooms/deluxe" class="text-decoration-none text-dark">
+            <div class="card card-smooth shadow-sm text-center">
+                <h4 class="fw-bold text-success">Deluxe</h4>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <a href="/rooms/suite" class="text-decoration-none text-dark">
+            <div class="card card-smooth shadow-sm text-center">
+                <h4 class="fw-bold text-danger">Suite</h4>
+            </div>
+        </a>
+    </div>
+
+</div>
+
+{% endblock %}
